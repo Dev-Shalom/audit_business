@@ -23,6 +23,35 @@ export type ScoreBand =
 
 export type AreaStatus = 'Needs work' | 'Partly set' | 'In place';
 
+export type LeadStatus =
+  | 'New'
+  | 'Contacted'
+  | 'Demo booked'
+  | 'Proposal sent'
+  | 'Won'
+  | 'Lost';
+
+export const LEAD_STATUSES: LeadStatus[] = [
+  'New',
+  'Contacted',
+  'Demo booked',
+  'Proposal sent',
+  'Won',
+  'Lost',
+];
+
+export type LeadSource =
+  | 'whatsapp'
+  | 'email'
+  | 'portfolio'
+  | 'status'
+  | 'direct';
+
+export interface TrackingParams {
+  source: LeadSource;
+  ref: string | null;
+}
+
 export interface BusinessType {
   id: BusinessTypeId;
   label: string;
@@ -80,4 +109,65 @@ export interface AuditResult {
   noMajorLeaks: boolean;
   whatsappUrl: string;
   copySummary: string;
+}
+
+export interface AdminRecordItem {
+  id: string;
+  auditId: string;
+  createdAt: number;
+  businessName: string;
+  contactName: string;
+  whatsappNumber: string;
+  businessType: BusinessTypeId;
+  businessTypeLabel: string;
+  score: number;
+  band: ScoreBand;
+  biggestLeak: string;
+  source: string;
+  ref: string | null;
+  status: LeadStatus;
+  isAnonymous: boolean;
+  whatsappClicked: boolean;
+  answers: AreaBreakdown[];
+}
+
+export interface AdminOverviewData {
+  totalCompleted: number;
+  totalLeads: number;
+  captureRate: number;
+  averageScore: number;
+  auditsToday: number;
+  auditsThisWeek: number;
+  funnel: {
+    started: number;
+    finished: number;
+    captured: number;
+    messagedOnWhatsapp: number;
+  };
+  storageMode: 'convex' | 'local';
+}
+
+export interface AdminChartsData {
+  dailyAudits: Array<{
+    date: string;
+    label: string;
+    audits: number;
+    leads: number;
+  }>;
+  byBusinessType: Array<{
+    id: string;
+    label: string;
+    audits: number;
+    leads: number;
+  }>;
+  bySource: Array<{
+    id: string;
+    label: string;
+    audits: number;
+    leads: number;
+  }>;
+  scoreDistribution: Array<{
+    label: string;
+    count: number;
+  }>;
 }

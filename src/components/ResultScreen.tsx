@@ -20,6 +20,7 @@ interface ResultScreenProps {
   result: AuditResult;
   onRestart: () => void;
   onReviewAnswers: () => void;
+  onWhatsappClick?: () => void;
 }
 
 function useAnimatedScore(target: number): number {
@@ -154,6 +155,7 @@ export function ResultScreen({
   result,
   onRestart,
   onReviewAnswers,
+  onWhatsappClick,
 }: ResultScreenProps) {
   const animatedScore = useAnimatedScore(result.score);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
@@ -245,6 +247,8 @@ export function ResultScreen({
             href={result.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-testid="result-whatsapp-cta"
+            onClick={() => onWhatsappClick?.()}
             className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 bg-accent px-5 py-3 text-sm font-medium text-surface transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-hover active:scale-[0.985]"
           >
             <MessageCircle className="h-[18px] w-[18px] shrink-0" strokeWidth={1.85} aria-hidden="true" />
