@@ -63,7 +63,9 @@ interface StoreShape {
   adminPasswordHash: string | null;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'operations-audit-data')
+  : path.resolve(process.cwd(), '.data');
 const DATA_FILE = path.join(DATA_DIR, 'audit-store.json');
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
 

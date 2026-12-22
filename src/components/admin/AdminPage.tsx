@@ -51,7 +51,8 @@ function getStatusColorClass(status: LeadStatus): string {
 export function AdminPage({ onNavigateHome }: AdminPageProps) {
   const [authState, setAuthState] = useState<'loading' | 'unauth' | 'auth'>('loading');
   const [setupRequired, setSetupRequired] = useState(false);
-  const [storageMode, setStorageMode] = useState<'convex' | 'local'>('local');
+  const [storageMode, setStorageMode] = useState<'convex' | 'local' | 'unknown'>('unknown');
+  const [sessionError, setSessionError] = useState<string | null>(null);
 
   const [tab, setTab] = useState<'overview' | 'leads'>('overview');
   const [overview, setOverview] = useState<AdminOverviewData | null>(null);
@@ -71,10 +72,15 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
   const checkSession = useCallback(async () => {
     try {
       const res = await fetchAdminSession();
+      setSessionError(null);
       setSetupRequired(res.setupRequired);
       setStorageMode(res.storageMode);
       setAuthState(res.authenticated ? 'auth' : 'unauth');
-    } catch {
+    } catch (err) {
+      setStorageMode('unknown');
+      setSessionError(
+        err instanceof Error ? err.message : 'Could not reach the admin API.'
+      );
       setAuthState('unauth');
     }
   }, []);
@@ -167,8 +173,10 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
       <AdminLogin
         setupRequired={setupRequired}
         storageMode={storageMode}
+        initialError={sessionError}
         onAuthenticated={() => {
           setSetupRequired(false);
+          setSessionError(null);
           setAuthState('auth');
         }}
         onNavigateHome={onNavigateHome}

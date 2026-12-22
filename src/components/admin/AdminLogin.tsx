@@ -4,7 +4,8 @@ import { loginAdmin, setupAdminPassword } from '../../utils/api';
 
 interface AdminLoginProps {
   setupRequired: boolean;
-  storageMode: 'convex' | 'local';
+  storageMode: 'convex' | 'local' | 'unknown';
+  initialError?: string | null;
   onAuthenticated: () => void;
   onNavigateHome: () => void;
 }
@@ -12,12 +13,13 @@ interface AdminLoginProps {
 export function AdminLogin({
   setupRequired,
   storageMode,
+  initialError = null,
   onAuthenticated,
   onNavigateHome,
 }: AdminLoginProps) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
@@ -182,7 +184,11 @@ export function AdminLogin({
           </form>
 
           <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-            Storage mode: {storageMode === 'convex' ? 'Convex cloud database' : 'Local preview storage (connect CONVEX_URL for production)'}.
+            {storageMode === 'convex'
+              ? 'Storage mode: Convex cloud database.'
+              : storageMode === 'local'
+              ? 'Storage mode: Local preview storage (connect CONVEX_URL for production).'
+              : 'Storage mode: Could not confirm server connection yet.'}
           </p>
         </div>
       </main>

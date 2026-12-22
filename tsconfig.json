@@ -24,5 +24,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist", "convex", ".data"]
+  "exclude": ["dist", "convex", ".data", "api/index.js"]
 }
